@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Management System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<!--==================== HEADER ====================-->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2>Employee<span>MS</span></h2>
+
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="#dashboard">Dashboard</a></li>
+
+            <li><a href="#register">Register</a></li>
+
+            <li><a href="#employees">Employees</a></li>
+
+            <li><a href="#footer">Contact</a></li>
+
+        </ul>
+
+        <div class="nav-right">
+
+            <button id="themeBtn">
+
+                <i class="fa-solid fa-moon"></i>
+
+            </button>
+
+            <div class="menu-btn">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!--==================== HERO ====================-->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>
+
+            Employee Management
+            <span>Dashboard</span>
+
+        </h1>
+
+        <p>
+
+            A modern employee management system to register,
+            manage, search and organize employee records
+            efficiently.
+
+        </p>
+
+        <button class="primary-btn">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Register Employee
+
+        </button>
+
+    </div>
+
+    <div class="hero-right">
+
+        <img src="images/dashboard.png"
+             alt="Dashboard Illustration">
+
+    </div>
+
+</section>
+
+<!--==================== DASHBOARD ====================-->
+
+<section
+id="dashboard"
+class="dashboard">
+
+<div class="section-title">
+
+<h2>Dashboard Overview</h2>
+
+<p>Quick employee statistics</p>
+
+</div>
+
+<div class="dashboard-cards">
+
+<div class="card">
+
+<i class="fa-solid fa-users"></i>
+
+<h3 id="totalEmployees">
+
+0
+
+</h3>
+
+<p>Total Employees</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-building"></i>
+
+<h3 id="totalDepartments">
+
+0
+
+</h3>
+
+<p>Departments</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<h3 id="averageSalary">
+
+₹0
+
+</h3>
+
+<p>Average Salary</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-trophy"></i>
+
+<h3 id="highestSalary">
+
+₹0
+
+</h3>
+
+<p>Highest Salary</p>
+
+</div>
+
+</div>
+
+</section>
+<!--==================== REGISTER EMPLOYEE ====================-->
+
+<section
+id="register"
+class="register-section">
+
+<div class="section-title">
+
+<h2>Register Employee</h2>
+
+<p>Add a new employee to the system</p>
+
+</div>
+
+<div class="register-container">
+
+<form id="employeeForm">
+
+<div class="form-grid">
+
+<!-- Employee Photo -->
+
+<div class="input-group">
+
+<label>
+
+Employee Photo
+
+</label>
+
+<input
+type="file"
+id="photo"
+accept="image/*">
+
+</div>
+
+<!-- Employee Name -->
+
+<div class="input-group">
+
+<label>
+
+Employee Name
+
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter employee name"
+required>
+
+</div>
+
+<!-- Email -->
+
+<div class="input-group">
+
+<label>
+
+Email Address
+
+</label>
+
+<input
+type="email"
+id="email"
+placeholder="Enter email address"
+required>
+
+</div>
+
+<!-- Department -->
+
+<div class="input-group">
+
+<label>
+
+Department
+
+</label>
+
+<select
+id="department"
+required>
+
+<option value="">Select Department</option>
+
+<option>Human Resource</option>
+
+<option>Finance</option>
+
+<option>Sales</option>
+
+<option>Marketing</option>
+
+<option>IT</option>
+
+<option>Support</option>
+
+<option>Operations</option>
+
+</select>
+
+</div>
+
+<!-- Position -->
+
+<div class="input-group">
+
+<label>
+
+Position
+
+</label>
+
+<input
+type="text"
+id="position"
+placeholder="Software Engineer"
+required>
+
+</div>
+
+<!-- Salary -->
+
+<div class="input-group">
+
+<label>
+
+Salary (₹)
+
+</label>
+
+<input
+type="number"
+id="salary"
+placeholder="50000"
+required>
+
+</div>
+
+</div>
+
+<div class="button-group">
+
+<button
+type="submit"
+class="primary-btn">
+
+<i class="fa-solid fa-user-plus"></i>
+
+Add Employee
+
+</button>
+
+<button
+type="reset"
+class="secondary-btn">
+
+<i class="fa-solid fa-rotate-left"></i>
+
+Reset
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<!--==================== SEARCH & FILTER ====================-->
+
+<section class="search-section">
+
+<div class="section-title">
+
+<h2>Search Employees</h2>
+
+<p>Search and filter employee records</p>
+
+</div>
+
+<div class="search-container">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search by employee name...">
+
+</div>
+
+<select id="filterDepartment">
+
+<option value="All">
+
+All Departments
+
+</option>
+
+<option>
+
+Human Resource
+
+</option>
+
+<option>
+
+Finance
+
+</option>
+
+<option>
+
+Sales
+
+</option>
+
+<option>
+
+Marketing
+
+</option>
+
+<option>
+
+IT
+
+</option>
+
+<option>
+
+Support
+
+</option>
+
+<option>
+
+Operations
+
+</option>
+
+</select>
+
+<select id="sortEmployee">
+
+<option value="default">
+
+Sort By
+
+</option>
+
+<option value="name">
+
+Employee Name
+
+</option>
+
+<option value="salary">
+
+Salary
+
+</option>
+
+</select>
+
+</div>
+
+</section>
+<!--==================== EMPLOYEE LIST ====================-->
+
+<section id="employees" class="employee-section">
+
+    <div class="section-title">
+
+        <h2>Employee Records</h2>
+
+        <p>Manage all registered employees</p>
+
+    </div>
+
+    <!-- Action Buttons -->
+
+    <div class="table-actions">
+
+        <button id="exportCSV" class="primary-btn">
+
+            <i class="fa-solid fa-file-csv"></i>
+
+            Export CSV
+
+        </button>
+
+        <label class="import-btn">
+
+            <i class="fa-solid fa-file-import"></i>
+
+            Import JSON
+
+            <input
+                type="file"
+                id="importJSON"
+                accept=".json"
+                hidden>
+
+        </label>
+
+    </div>
+
+    <!-- Employee Table -->
+
+    <div class="table-container">
+
+        <table id="employeeTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Photo</th>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Department</th>
+
+                    <th>Position</th>
+
+                    <th>Salary</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="employeeBody">
+
+                <!-- Sample Employee -->
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            src="images/avatar.png"
+                            class="employee-img"
+                            alt="Employee">
+
+                    </td>
+
+                    <td>EMP001</td>
+
+                    <td>John Smith</td>
+
+                    <td>john@example.com</td>
+
+                    <td>IT</td>
+
+                    <td>Frontend Developer</td>
+
+                    <td>₹50,000</td>
+
+                    <td>
+
+                        <button class="edit-btn">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                        <button class="delete-btn">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+        id="emptyState"
+        class="empty-state">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        <h3>No Employee Records Found</h3>
+
+        <p>
+
+            Register your first employee to start managing
+            employee records.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!--==================== QUICK STATS ====================-->
+
+<section class="stats-section">
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-user-check"></i>
+
+        <h3 id="activeEmployees">
+
+            0
+
+        </h3>
+
+        <p>Active Employees</p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <h3 id="monthlySalary">
+
+            ₹0
+
+        </h3>
+
+        <p>Total Salary</p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h3>
+
+            100%
+
+        </h3>
+
+        <p>Data Accuracy</p>
+
+    </div>
+
+</section>
+<!--==================== EMPLOYEE LIST ====================-->
+
+<section id="employees" class="employee-section">
+
+    <div class="section-title">
+
+        <h2>Employee Records</h2>
+
+        <p>Manage all registered employees</p>
+
+    </div>
+
+    <!-- Action Buttons -->
+
+    <div class="table-actions">
+
+        <button id="exportCSV" class="primary-btn">
+
+            <i class="fa-solid fa-file-csv"></i>
+
+            Export CSV
+
+        </button>
+
+        <label class="import-btn">
+
+            <i class="fa-solid fa-file-import"></i>
+
+            Import JSON
+
+            <input
+                type="file"
+                id="importJSON"
+                accept=".json"
+                hidden>
+
+        </label>
+
+    </div>
+
+    <!-- Employee Table -->
+
+    <div class="table-container">
+
+        <table id="employeeTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Photo</th>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Department</th>
+
+                    <th>Position</th>
+
+                    <th>Salary</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="employeeBody">
+
+                <!-- Sample Employee -->
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            src="images/avatar.png"
+                            class="employee-img"
+                            alt="Employee">
+
+                    </td>
+
+                    <td>EMP001</td>
+
+                    <td>John Smith</td>
+
+                    <td>john@example.com</td>
+
+                    <td>IT</td>
+
+                    <td>Frontend Developer</td>
+
+                    <td>₹50,000</td>
+
+                    <td>
+
+                        <button class="edit-btn">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                        <button class="delete-btn">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+        id="emptyState"
+        class="empty-state">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        <h3>No Employee Records Found</h3>
+
+        <p>
+
+            Register your first employee to start managing
+            employee records.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!--==================== QUICK STATS ====================-->
+
+<section class="stats-section">
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-user-check"></i>
+
+        <h3 id="activeEmployees">
+
+            0
+
+        </h3>
+
+        <p>Active Employees</p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <h3 id="monthlySalary">
+
+            ₹0
+
+        </h3>
+
+        <p>Total Salary</p>
+
+    </div>
+
+    <div class="stats-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h3>
+
+            100%
+
+        </h3>
+
+        <p>Data Accuracy</p>
+
+    </div>
+
+</section>
